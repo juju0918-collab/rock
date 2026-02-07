@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>剪刀石頭布隨機產生器</title>
+    <style>
+        /* 1. 基本版面設定 */
+        body {
+            font-family: "Microsoft JhengHei", Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+
+        /* 2. 卡片容器樣式 */
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 1.5rem;
+        }
+
+        /* 3. 顯示結果的區域 */
+        #display-area {
+            font-size: 100px;
+            margin: 20px 0;
+            height: 140px; /* 固定高度避免跳動 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.1s;
+        }
+
+        #text-result {
+            font-size: 24px;
+            color: #666;
+            font-weight: bold;
+            margin-bottom: 30px;
+            min-height: 32px;
+        }
+
+        /* 4. 按鈕樣式 */
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        /* 5. 搖動動畫 (出拳時的效果) */
+        .shake {
+            animation: shake-animation 0.5s ease-in-out;
+        }
+
+        @keyframes shake-animation {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(15deg) translateY(-10px); }
+            50% { transform: rotate(-15deg) translateY(0); }
+            75% { transform: rotate(15deg) translateY(-10px); }
+            100% { transform: rotate(0deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>剪刀石頭布</h1>
+        
+        <div id="display-area">❔</div>
+        
+        <div id="text-result">準備好了嗎？</div>
+
+        <button onclick="playGame()" id="play-btn">出拳！</button>
+    </div>
+
+    <script>
+        // 定義選項：圖案 與 對應的文字
+        const options = [
+            { icon: '✊', text: '石頭' },
+            { icon: '🖐️', text: '布' },
+            { icon: '✌️', text: '剪刀' }
+        ];
+
+        const displayArea = document.getElementById('display-area');
+        const textResult = document.getElementById('text-result');
+        const btn = document.getElementById('play-btn');
+
+        function playGame() {
+            // 1. 暫時停用按鈕，避免連點
+            btn.disabled = true;
+            btn.innerText = "出拳中...";
+            
+            // 2. 先顯示一個握拳的樣子，並加上搖動動畫
+            displayArea.innerText = '✊';
+            displayArea.classList.add('shake');
+            textResult.innerText = "剪刀...石頭...";
+
+            // 3. 設定一個短暫延遲 (0.5秒)，讓動畫跑完再顯示結果
+            setTimeout(() => {
+                // 隨機選取 0, 1, 或 2
+                const randomIndex = Math.floor(Math.random() * options.length);
+                const result = options[randomIndex];
+
+                // 更新畫面
+                displayArea.innerText = result.icon;
+                textResult.innerText = result.text;
+                
+                // 移除動畫類別，以便下次可以再次觸發
+                displayArea.classList.remove('shake');
+                
+                // 恢復按鈕
+                btn.disabled = false;
+                btn.innerText = "再玩一次";
+            }, 500); // 500 毫秒 = 0.5 秒
+        }
+    </script>
+</body>
+</html>
